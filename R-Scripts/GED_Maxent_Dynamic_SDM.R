@@ -17,14 +17,14 @@ options(java.parameters = "-Xmx8g" )
 library(dismo)
 
 #Set working directory
-setwd("C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/SDM/MaxEnt/DS_session_15_01_2024")
+setwd("")
 
 ## STEP 1 - LOAD SPECIES DATA, AOI AND CRS TEMPLATE ######################################################
 # Load species records data
-species_data <- read.csv("Aggregated_records_2000_2023_ausalbers_yrmonth.csv")
+species_data <- read.csv("")
 #View(species_data)
 
-# Filter for relevant data columns
+# Filter for relevant data columns (ID number, presence e.g. 1 for yes, year of observation, month of observation, precision, longitude, latitude)
 species_data <- species_data[,c("ID", "PRESENCE", "OBS.YEAR", "OBS.MONTH", "PRECISION", "X_3577", "Y_3577")]
 #View(species_data)
 
@@ -32,7 +32,7 @@ species_data <- species_data[,c("ID", "PRESENCE", "OBS.YEAR", "OBS.MONTH", "PREC
 AA_proj <- CRS("+proj=aea +lat_0=0 +lon_0=132 +lat_1=-18 +lat_2=-36 +x_0=0 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs")
 
 # Load AOI empty raster
-template <- raster("./AOI/template_AOI2.tif")
+template <- raster("./template_AOI2.tif")
 
 ## STEP 2 - SPATIAL RECORDS FILTERING ################################################
 
@@ -117,24 +117,24 @@ points(output)
 dat_M_fin<-output
 View(dat_M_fin@data)
 
-## Export the dataframe as .csv
+## Export the dataframe as .csv if needed
 #write.csv(dat_M_fin@data, file = "filtered_tymp_records.csv", row.names = FALSE)
 
 ## STEP 3 - LOAD STATIC EV & EXTRACT VALUES AT POINTS ########################################
 
 # Load static EV rasters
-raster_paths <- c("./Enviro predictors/Vegetation/weighted_analysis_native_grasslands.tif",
-                  "./Enviro predictors/Vegetation/weighted_analysis_non_native_veg.tif",
-                  "./Enviro predictors/Land Use/CLUM_2023_weighted_rasters/Native_grazing.tif",
-                  "./Enviro predictors/Land Use/CLUM_2023_weighted_rasters/Native_exot_pasture_mosaic.tif",
-                  "./Enviro predictors/Land Use/CLUM_2023_weighted_rasters/Other_minimal_use.tif",
-                  "./Enviro predictors/Vegetation/25_veg_height_AOI_100m.tif",
-                  "./Enviro predictors/Soil/Nitrogen/Nitrogen_0_30cm.tif",
-                  "./Enviro predictors/Static/DEM.tif",
-                  "./Enviro predictors/Static/slope.tif",
-                  "./Enviro predictors/Static/aspect.tif",
-                  "./Enviro predictors/Bioclim_processed/bio_12.tif",
-                  "./Enviro predictors/Bioclim_processed/bio_4.tif")
+raster_paths <- c("./weighted_analysis_native_grasslands.tif",
+                  "./weighted_analysis_non_native_veg.tif",
+                  "./Native_grazing.tif",
+                  "./Native_exot_pasture_mosaic.tif",
+                  "./Other_minimal_use.tif",
+                  "./25_veg_height_AOI_100m.tif",
+                  "./Nitrogen_0_30cm.tif",
+                  "./DEM.tif",
+                  "./slope.tif",
+                  "./aspect.tif",
+                  "./bio_12.tif",
+                  "./bio_4.tif")
 
 # Stack EV rasters
 raster_stack <- raster::stack(raster_paths)

@@ -83,4 +83,4 @@ plot(template)
 points(points_bias_model, cex=0.3)
 
 #write.csv(points_bias_model, "C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/TS HONOURS THESIS/SDM/Bias_model/Bias_model_points_kde15e4_pts.csv")
-# # This is the set of background (obtained from the bias model) that you will use for the actual model
+# # This is the set of background (obtained from the bias model) that you will use for the distribution model

@@ -1,2 +1,2 @@
-*.tif filter=lfs diff=lfs merge=lfs -text
 Data/Dynamic[[:space:]]data/Herbaceous[[:space:]]Land[[:space:]]Cover/*.tif filter=lfs diff=lfs merge=lfs -text
+Data/Dynamic[[:space:]]data/Soil[[:space:]]moisture/*.tif filter=lfs diff=lfs merge=lfs -text

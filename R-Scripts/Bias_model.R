@@ -18,7 +18,7 @@ Tymp_points_bias <- bias_tymp_filtered[, c("X_3577","Y_3577")]
 
 ### Load KDE rasters ##################################################
 
-Tymp_kde_pts_h15e4 <- raster("./Bias_model/kde_h15e4_points.tif")
+Tymp_kde_pts_h15e4 <- raster("./Data/Processed/kde_h15e4_points.tif")
 
 plot(Tymp_kde_pts_h15e4)
 

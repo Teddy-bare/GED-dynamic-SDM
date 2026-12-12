@@ -10,7 +10,7 @@ setwd("./path-to-wd")
 template <- raster("./Data/Processed/template_AOI2.tif")
 plot(template)
 
-# Load filtered records
+# Load filtered records NB species records not publicly available. See README for details
 bias_tymp_filtered<-read.csv("./filtered_tymp_records.csv")
 View(bias_tymp_filtered)
 

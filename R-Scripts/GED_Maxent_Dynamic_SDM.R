@@ -20,7 +20,7 @@ library(dismo)
 setwd("")
 
 ## STEP 1 - LOAD SPECIES DATA, AOI AND CRS TEMPLATE ######################################################
-# Load species records data
+# Load species records data #NB species data not publicly available
 species_data <- read.csv("")
 #View(species_data)
 
@@ -123,18 +123,18 @@ View(dat_M_fin@data)
 ## STEP 3 - LOAD STATIC EV & EXTRACT VALUES AT POINTS ########################################
 
 # Load static EV rasters
-raster_paths <- c("./weighted_analysis_native_grasslands.tif",
-                  "./weighted_analysis_non_native_veg.tif",
-                  "./Native_grazing.tif",
-                  "./Native_exot_pasture_mosaic.tif",
-                  "./Other_minimal_use.tif",
-                  "./25_veg_height_AOI_100m.tif",
-                  "./Nitrogen_0_30cm.tif",
-                  "./DEM.tif",
-                  "./slope.tif",
-                  "./aspect.tif",
-                  "./bio_12.tif",
-                  "./bio_4.tif")
+raster_paths <- c("./Data/Processed/weighted_analysis_native_grasslands.tif",
+                  "./Data/Processed/weighted_analysis_non_native_veg.tif",
+                  "./Data/Processed/Native_grazing.tif",
+                  "./Data/Processed/Native_exot_pasture_mosaic.tif",
+                  "./Data/Processed/Other_minimal_use.tif",
+                  "./Data/Processed/25_veg_height_AOI_100m.tif",
+                  "./Data/Processed/Nitrogen_0_30cm.tif",
+                  "./Data/Processed/DEM.tif",
+                  "./Data/Processed/slope.tif",
+                  "./Data/Processed/aspect.tif",
+                  "./Data/Processed/bio_12.tif",
+                  "./Data/Processed/bio_4.tif")
 
 # Stack EV rasters
 raster_stack <- raster::stack(raster_paths)
@@ -173,7 +173,7 @@ View(static.covs)
 points_df <- dat_M_fin@data
 
 # Set the path to the folder containing dynamic raster files ("/Dynamic NDVI")
-folder_path <- "./Enviro predictors/Dynamic NDVI/2000-2023"
+folder_path <- "./Data/Dynamic data/NDVI"
 
 # Retrieve all raster files in the folder
 tif_files <- list.files(folder_path, pattern = "\\.tif$", full.names = TRUE)
@@ -262,7 +262,7 @@ View(covs)
 ### DYNAMIC EV 2 - SOIL MOISTURE ###############################################
 
 # Set the path to the folder containing dynamic raster files ("/Dynamic soil moisture")
-folder_path_2 <- "./Enviro predictors/Dynamic soil moisture/2000-2023"
+folder_path_2 <- "./Data//Dynamic data/Soil moisture"
 
 # Define all raster files in the folder
 sm_files <- list.files(folder_path_2, pattern = "\\.tif$", full.names = TRUE)
@@ -341,7 +341,7 @@ print(Soil_moisture)
 ### DYNAMIC EV 3 - DEA LANDCOVER - Herbaceous >15% cover #################################
 
 # Set the path to the folder containing dynamic raster files ("")
-folder_path_3 <- "./Enviro predictors/Dynamic_DEA_weighted_av/Herbaceous_over_15"
+folder_path_3 <- ".Data//Dynamic data/Herbaceous Land Cover"
 
 #Check extents of all rasters match as necessary to create rasterstack:
 
@@ -478,50 +478,44 @@ View(covs)
 # ## Print the number of points assigned to each year
 # points_per_year <- table(format(points_bias_model_dynamic_extract$Year))
 # print(points_per_year)
-# 
-# #TS- "Random" points are weighted significantly more heavily in 2019-2020 (>1000) against other years, 2005 lightly weighted. REVISIT
-# 
-# #E.G.
-# # 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 
-# #  425   86  126  179  121   26  298  226  152  200  465  110  302  366  475  574  798  664  640 1194 1131  902  211  329 
-# 
+
 # write.csv(points_bias_model_dynamic_extract, "RBG_points.csv")
 
 ### BIAS RBG POINTS #############################################################################
-source("C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/SDM/MaxEnt/DS_session_15_01_2024/Bias_model.R")
-###REMEMBER TO RUN BIAS MODEL SCRIPT, OR IMPORT THE .CSV POINTS FROM THE FILE "C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/SDM/MaxEnt/DS_session_15_01_2024/Bias_RBG_points.csv"
+source("./R-Scripts/Bias_model.R")
+###REMEMBER TO RUN BIAS MODEL SCRIPT, OR IMPORT THE .CSV POINTS FROM THE FILE
 # Using bias SDM background points
 # Ensure points_bias_model is properly generated in your script before using this section.
 # 
 # # # Replace the generation of random background points with bias SDM background points
-#  rpts2 <- points_bias_model
-#  
-#  # Plotting is optional, you may remove this part if not needed
+rpts2 <- points_bias_model
+ 
+# Optional plotting
 #  plot(template, main = "bias SDM background points") 
 #  points(rpts2, cex=0.3)
-#  
-#  # Assigning years to background points
-#  Tymp <- dat_M_fin@data
-#  summary(Tymp$OBS.YEAR)
-#  Year <- sample((Tymp$OBS.YEAR)[!is.na(Tymp$OBS.YEAR)], size = nrow(rpts2), replace = TRUE)
-#  
-#  # Combining background points with years
-#  rpts2 <- cbind(rpts2, Year)
-#  
-#  # Optional: View the resulting data frame
-#  # View(rpts2)
-#  
-#  # Print the number of points assigned to each year
-#  points_per_year <- table(format(rpts2$Year))
-#  print(points_per_year)
-#  
-#  # Write the bias SDM background points with assigned years to a CSV file
-#  write.csv(rpts2, "C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/SDM/MaxEnt/DS_session_15_01_2024/Bias_RBG_points_15e4.csv")
+
+# Assigning years to background points
+ Tymp <- dat_M_fin@data
+ summary(Tymp$OBS.YEAR)
+ Year <- sample((Tymp$OBS.YEAR)[!is.na(Tymp$OBS.YEAR)], size = nrow(rpts2), replace = TRUE)
+  
+# Combining background points with years
+  rpts2 <- cbind(rpts2, Year)
+  
+# Optional: View the resulting data frame
+View(rpts2)
+
+# Print the number of points assigned to each year
+points_per_year <- table(format(rpts2$Year))
+print(points_per_year)
+ 
+# Outwrite the bias SDM background points with assigned years to a CSV file
+write.csv(rpts2, "path-to-csv.csv")
 
 ### EXTRACT STATIC COVARIATES FOR RBG POINTS ######################################  
 
 # Create new object with RBG points (RBG_points.csv)
-points_RBG <- read.csv("Bias_RBG_points_15e4.csv")
+points_RBG <- read.csv("Bias_RBG_points.csv")
 View(points_RBG)
 coordinates(points_RBG)
 
@@ -570,12 +564,6 @@ print(dynamic_cov_bg_df_NDVI)
 NDVI_RBG <- rowSums(dynamic_cov_bg_df_NDVI, na.rm = T)
 print(NDVI_RBG)
 
-## Save extracted dynamic NDVI RBG values to .csv to save time for future session
-#  write.csv(NDVI, file = "C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/SDM/MaxEnt/DS_session_15_01_2024/dynamic_cov_rbg.csv")
-
-## Read in saved RBG dynamic NDVI values
-# NDVI <- read.csv("C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/SDM/MaxEnt/DS_session_15_01_2024/dynamic_cov_rbg.csv")
-
 #### Soil Moisture #################
 
 #Repeat steps above with Soil moisture raster stack
@@ -612,7 +600,7 @@ dynamic_cov_bg_df_sm <- as.data.frame(dynamic_cov_bg_matrix_sm)
 print(dynamic_cov_bg_df_sm)
 
 Soil_moisture_RBG <- rowSums(dynamic_cov_bg_df_sm, na.rm = T)
-print(Soil_moisture_RBG) 
+print(Soil_moisture_RBG)
 
 #### Landcover - Herbaceous >15% cover ##############
 
@@ -646,6 +634,8 @@ print(dynamic_cov_bg_df_landcover)
 
 Herbaceous_open_RBG <- rowSums(dynamic_cov_bg_df_landcover, na.rm = T)
 print(Herbaceous_open_RBG)
+
+############################################
 
 ## Combine static and dynamic RBG values
 RBG_covs <- cbind(static_RBG.covs, NDVI_RBG, Soil_moisture_RBG, Herbaceous_open_RBG)
@@ -715,15 +705,15 @@ for (i in 1:k) {
   
   colnames(mod_env_b)
   
-  #blockcv_mod_maxent_full<-maxent(x=mod_env_b[trainSet_M,-1],#NB edit - exclude the first column, which has the year info. Must edit Also exclude columns with x and y values
-  blockcv_mod_maxent_full<-maxent(x=mod_env_b[trainSet_M, c(1:12, 16:18)],#need to modify this line to properly exclude 'x', 'y' and 'Year' columns
+  #blockcv_mod_maxent_full<-maxent(x=mod_env_b[trainSet_M,-1],#NB exclude columns with year, x and y values
+  blockcv_mod_maxent_full<-maxent(x=mod_env_b[trainSet_M, c(1:12, 16:18)],
                                   p=sp_b[trainSet_M],
                                   args=c("noautofeature", "nothreshold","beta_hinge=1.5","-J","-P"),
                                   removeDuplicates=FALSE,
                                   path = "Maxent_outputs")
   
   #testdat.env_M <- mod_env_b[testSet_M,-1]
-  testdat.env_M <- mod_env_b[testSet_M, c(1:12, 16:18)] #need to modify this line to properly exclude 'x', 'y' and 'Year' columns
+  testdat.env_M <- mod_env_b[testSet_M, c(1:12, 16:18)]
   testdat.sp_M <- sp_b[testSet_M]
   locust.test.pres_M <- testdat.env_M[testdat.sp_M==1,]
   locust.test.bg_M  <- testdat.env_M[testdat.sp_M==0,]
@@ -780,18 +770,18 @@ print(correlation_matrix)
 
 ## Outwrite correlation as table
 # correlation_df <- as.data.frame(correlation_matrix, row.names = rownames(correlation_matrix), col.names = colnames(correlation_matrix))
-# write.csv(correlation_df, file = "./Enviro_variables_analysis/spearmans_cor_results_21_05.csv")
+# write.csv(correlation_df, file = "./path-to-correlation-table.csv")
 
 ## STEP 7 - RUN FULL MAXENT MODEL #########################################
 
 # Train the MaxEnt model using all available data
-full_maxent_model <- maxent(x = mod_env_b[, c(1:12, 16:18)],  # Exclude columns 8 to 10 (Year, x, y). Not necessary to exclude the coords but no value added to include
+full_maxent_model <- maxent(x = mod_env_b[, c(1:12, 16:18)],  # Exclude Year, and x, y data columns. Not necessary to exclude the coords but no value added to include
                             p = sp_b,
                             args = c("noautofeature", "nothreshold", "beta_hinge=1.5", "-J", "-P"),
                             removeDuplicates = FALSE,
                             path = "Maxent_outputs")  
 
-# Subset data for the year you want to predict
+# Subset data for the year you want to predict e.g. '2023'
 predict_year <- 2023
 # Check data table
 View(mod_env_b)
@@ -822,4 +812,4 @@ prediction2023 <- dismo::predict(full_maxent_model, x = prediction2023)
 plot(prediction2023)
 
 # Save prediction (outwrite raster)
-writeRaster(prediction2023, filename = "C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/SDM/MaxEnt/DS_session_15_01_2024/MaxEnt Predictions/Final_model_preds_2/2023.tif", format = "GTiff", options = "COMPRESS=LZW", overwrite = TRUE)
+writeRaster(prediction2023, filename = "./path-to-model-output-folder.tif", format = "GTiff", options = "COMPRESS=LZW", overwrite = TRUE)

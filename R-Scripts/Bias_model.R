@@ -4,10 +4,10 @@
 library(raster)
 library(dismo)
 
-setwd("C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/TS HONOURS THESIS/SDM")
+setwd("./path-to-wd")
 
 # Load AOI if not embedded in main SDM script
-template <- raster("./AOI/template_AOI.tif")
+template <- raster("./Data/Processed/template_AOI2.tif")
 plot(template)
 
 # Load filtered records
@@ -58,9 +58,9 @@ bias_model <- maxent(x=bias_input_df,
                      removeDuplicates = FALSE, 
                      progress='text')
 
-response(bias_model) #Plot response curves for each variable in the model
+response(bias_model) #Plot variable response curve
 
-pred_bias_model <- predict(bias_model, bias_env_inputs, filename="./Maxent_outputs/bias/Bias_model_kde15e4.tif", overwrite = TRUE)
+pred_bias_model <- predict(bias_model, bias_env_inputs, filename="./Bias_model_kde15e4.tif", overwrite = TRUE)
 plot(pred_bias_model)
 
 # Generate RBG points from bias model ##############################
@@ -82,5 +82,5 @@ points_bias_model <- as.data.frame(xyFromCell(pred_bias_model,
 plot(template)
 points(points_bias_model, cex=0.3)
 
-#write.csv(points_bias_model, "C:/Users/t3dst/OneDrive - The University Of Newcastle/HONOURS/TS HONOURS THESIS/SDM/Bias_model/Bias_model_points_kde15e4_pts.csv")
+#write.csv(points_bias_model, "./Bias_model_points_kde15e4_pts.csv")
 # # This is the set of background (obtained from the bias model) that you will use for the distribution model

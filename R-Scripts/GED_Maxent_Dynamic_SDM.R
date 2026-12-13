@@ -20,7 +20,7 @@ library(dismo)
 setwd("")
 
 ## STEP 1 - LOAD SPECIES DATA, AOI AND CRS TEMPLATE ######################################################
-# Load species records data #NB species data not publicly available
+# Load species records data NB species data not publicly available. Please see README
 species_data <- read.csv("")
 #View(species_data)
 
@@ -32,7 +32,7 @@ species_data <- species_data[,c("ID", "PRESENCE", "OBS.YEAR", "OBS.MONTH", "PREC
 AA_proj <- CRS("+proj=aea +lat_0=0 +lon_0=132 +lat_1=-18 +lat_2=-36 +x_0=0 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs")
 
 # Load AOI empty raster
-template <- raster("./template_AOI2.tif")
+template <- raster("./Data/Processed/template_AOI2.tif")
 
 ## STEP 2 - SPATIAL RECORDS FILTERING ################################################
 
@@ -341,7 +341,7 @@ print(Soil_moisture)
 ### DYNAMIC EV 3 - DEA LANDCOVER - Herbaceous >15% cover #################################
 
 # Set the path to the folder containing dynamic raster files ("")
-folder_path_3 <- ".Data//Dynamic data/Herbaceous Land Cover"
+folder_path_3 <- "./Data/Dynamic data/Herbaceous Land Cover"
 
 #Check extents of all rasters match as necessary to create rasterstack:
 

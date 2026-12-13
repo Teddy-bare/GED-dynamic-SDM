@@ -3,8 +3,7 @@ R code and environmental data to run a temporally dynamic species distribution m
 
 # Data and metadata
 Environmental predictor datasets and derived raster layers used in the species distribution modelling workflow are documented in the `Metadata/` directory.
-The file-level metadata catalogue (`Metadata/file_level_metadata.csv`) provides information for individual data files, including their source, spatial and temporal resolution, units, processing history and intended use.
-Additional information on predictor selection, data provenance and processing is provided in the accompanying metadata documentation.
+The file-level metadata catalogue (`Metadata/file_metadata.csv`) provides information for individual data files, including their source, spatial and temporal resolution, units, processing history and intended use.
 
 
 
